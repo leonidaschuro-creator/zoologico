@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Oruro tierra de mineros </title>
+<style>
+body{
+    margin:0;
+    background-color:darkred;
+    text-align:center;
+}
+
+/* ENCABEZADO */
+.encabezado{
+    background-color:red;
+    padding:40px;
+    position:relative;
+    color:white;
+    font-family:Georgia;
+}
+
+.escudo-izq {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    width: 100px;
+}
+
+.escudo-der {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 100px;
+}
+
+/* BOTONES VISUALES */
+.menu{
+    background-color:black;
+    padding:15px;
+}
+
+.menu a{
+    text-decoration:none;
+}
+
+.boton{
+    display:inline-block;
+    background-color:red;
+    color:white;
+    padding:10px 25px;
+    margin:10px;
+    border-radius:8px;
+    font-weight:bold;
+    font-family:Georgia;
+    cursor:pointer;
+}
+
+.boton:hover{
+    background-color:gold;
+    color:black;
+}
+
+.seccion{
+    padding:60px;
+    color:white;
+}
+.historia-texto{
+background-color:white;
+color:black;
+padding:20px;
+border-radius:10px;
+text-align:justify;
+}
+/* FORMULARIO */
+.formulario{
+    background-color:white;
+    color:black;
+    width:60%;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    text-align:left;
+}
+
+.formulario input,
+.formulario textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid gray;
+    font-size:16px;
+}
+
+.boton-enviar{
+    background-color:green;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.boton-enviar:hover{
+    background-color:darkgreen;
+}
+
+.boton-whatsapp{
+    background-color:#25D366;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.boton-whatsapp:hover{
+    background-color:#128C7E;
+}
+  
+</style>
+</head>
+
+<body>
+
+<div class="encabezado">
+    <img src="escudo de oruro.jpg" class="escudo-izq">
+    <img src="bolivia.jpg" class="escudo-der">
+    <h1>ORURO</h1>
+</div>
+
+<!-- MENÚ SOLO VISUAL -->
+<div class="menu">
+    <a href="#inicio"><div class="boton">INICIO</div></a>
+    <a href="#historia"><div class="boton">HISTORIA</div></a>
+    <a href="#imagenes"><div class="boton">IMÁGENES</div></a>
+    <a href="#mapa"><div class="boton">MAPA</div></a>
+    <a href="#contactanos"><div class="boton">CONTÁCTANOS</div></a>
+</div>
+
+<!-- SECCIÓN INICIO -->
+<div id="inicio" class="seccion">
+    <h2>Inicio</h2>
+    <p>El poder de tus brazos Oruro</p>
+    <img src="festival de banda.jpg" width="800">
+</div>
+
+<!-- SECCIÓN HISTORIA -->
+<div id="historia" class="seccion">
+    <h2>Historia</h2>
+    <p class="historia-texto" style="font-size:20px;">La historia de Oruro está intrínsecamente ligada a sus bandas de bronce, pilares fundamentales del Carnaval de Oruro, Patrimonio Oral e Intangible de la Humanidad. Agrupaciones emblemáticas como la Banda Espectacular Pagador (fundada en 1964) y la Real Imperial han definido el folklore boliviano, acompañando devotamente a la Virgen del Socavón.
+</div>
+
+<!-- SECCIÓN IMAGENES-->
+<div id="imagenes"class="seccion">
+     <h2>video de oruro</h2">
+
+<video width="800"controls>
+<source src="morenada.mp4"type="video/mp4">
+tu navegador no soporta el video.
+</video>
+</div>
+
+<!-- SECCIÓN MAPA-->
+<div id="mapa"class="seccion">
+     <h2>mapa de oruro</h2>
+     <h2>Ubicacion de la plaza</h2>
+     <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d564.1652548924369!2d-67.11778765342332!3d-17.967738858231833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbo!4v1772437734642!5m2!1sen!2sbo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+
+<!-- SECCIÓN MAPA-->
+<div id="contactanos"class="seccion">
+  <h2>contactanos</h2>
+</div>
+
+ <div class="formulario">
+    <label>Nombre:</label>
+    <input type="text" id="nombre" placeholder="Ingrese su nombre">
+
+    <label>Correo electrónico:</label>
+    <input type="email" id="correo" placeholder="Ingrese su correo">
+
+    <label>Mensaje:</label>
+    <textarea rows="5" id="mensaje" placeholder="Escriba su mensaje aquí..."></textarea>
+
+    <button class="boton-enviar" onclick="enviarCorreo()">Enviar al Correo</button>
+    <br>
+    <button class="boton-whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+</div>
+
+<script>
+function enviarWhatsApp(){
+    var nombre = document.getElementById("nombre").value;
+    var mensaje = document.getElementById("mensaje").value;
+    var texto = "Hola, soy " + nombre + ". " + mensaje;
+    var numero = "+59178606168"; // CAMBIA POR TU NÚMERO
+    var url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank");
+}
+
+function enviarCorreo(){
+    var nombre = document.getElementById("nombre").value;
+    var correo = document.getElementById("correo").value;
+    var mensaje = document.getElementById("mensaje").value;
+    var destinatario = "tucorreo@gmail.com"; // CAMBIA POR TU CORREO
+    var asunto = "Mensaje desde página Oruro";
+    var cuerpo = "Nombre: " + nombre + "\n";
+    cuerpo += "Correo: " + correo + "\n\n";
+    cuerpo += "Mensaje: " + mensaje;
+
+    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" 
+        + destinatario
+        + "&su=" + encodeURIComponent(asunto)
+        + "&body=" + encodeURIComponent(cuerpo);
+
+    window.open(url, "_blank");
+}
+</script>
+</div>
+</body>
+</html>
